@@ -1,0 +1,73 @@
+Feature: Alerte dans TestApp (iOS) # features/alert.feature:1
+  En tant qu'utilisateur
+  Je veux tester l'apparition et la fermeture d'une alerte
+  @alert
+  Scenario: Affichage et fermeture d'une alerte                                               # features/alert.feature:6
+    Given que TestApp est ouverte                                                             # None
+    When je clique sur "show alert"                                                           # None
+    Then je vois une alerte avec le titre "Cool title" et le message "this alert is so cool." # None
+    And je ferme l'alerte en cliquant sur "OK"                                                # None
+
+Feature: Gestes sur l’écran Test Gesture (iOS) # features/gesture.feature:1
+  En tant qu’utilisateur
+  Je veux pouvoir ouvrir l’écran Test Gesture et effectuer des gestes
+  Feature: Gestes sur l’écran Test Gesture (iOS)  # features/gesture.feature:1
+
+  Scenario: Ouvrir l’écran et vérifier qu’il est chargé  # features/gesture.feature:8
+    Given que TestApp est ouverte                        # None
+    When j’ouvre l’écran "Test Gesture"                  # None
+    Then l’écran Test Gesture est affiché                # None
+
+  Scenario Outline: Swiper sur la carte -- @1.1   # features/gesture.feature:19
+    Given que TestApp est ouverte                 # None
+    Given j’ouvre l’écran "Test Gesture"          # None
+    When je fais un swipe left sur la carte       # None
+    Then l’écran Test Gesture reste visible       # None
+
+  Scenario Outline: Swiper sur la carte -- @1.2   # features/gesture.feature:20
+    Given que TestApp est ouverte                 # None
+    Given j’ouvre l’écran "Test Gesture"          # None
+    When je fais un swipe right sur la carte      # None
+    Then l’écran Test Gesture reste visible       # None
+
+Feature: Swipe horizontal et clic sur JS Foundation (iOS) # features/swipe.feature:1
+  En tant qu'utilisateur
+  Je veux faire un swipe horizontal pour afficher la carte JS Foundation et la sélectionner
+  Feature: Swipe horizontal et clic sur JS Foundation (iOS)  # features/swipe.feature:1
+
+  @swipe @js
+  Scenario: Afficher puis cliquer sur la carte JS Foundation                      # features/swipe.feature:9
+    Given que l'application est ouverte                                           # features/steps/swipe_steps.py:6
+    When j'ouvre l'onglet "Swipe"                                                 # features/steps/swipe_steps.py:12
+    And je swipe horizontalement jusqu'à voir la carte "JS.FOUNDATION"            # features/steps/swipe_steps.py:17
+    Then je vois la description contenant "The JS Foundation is host to projects" # features/steps/swipe_steps.py:25
+    When je clique sur la carte "JS.FOUNDATION"                                   # features/steps/swipe_steps.py:21
+    Then la page OpenJS s'affiche                                                 # features/steps/swipe_steps.py:46
+
+Feature: Calcul dans TestApp (iOS) # features/testapp.feature:1
+  En tant qu'utilisateur
+  Je veux calculer une somme simple
+  @TNR
+  Scenario: Calcul 2 + 3                # features/testapp.feature:6
+    Given que TestApp est ouverte       # None
+    When je saisis 2 et 3 et je calcule # None
+    Then je vois le résultat 5          # None
+
+Feature: Calcul dans TestApp (iOS) # features/testapp2.feature:1
+  En tant qu'utilisateur
+  Je veux calculer une somme simple
+  Scenario Outline: Calcul de deux nombres -- @1.1   # features/testapp2.feature:12
+    Given que TestApp est ouverte                    # None
+    When je saisis 2 et 3 et je calcule              # None
+    Then je vois le résultat 5                       # None
+
+  Scenario Outline: Calcul de deux nombres -- @1.2   # features/testapp2.feature:13
+    Given que TestApp est ouverte                    # None
+    When je saisis 10 et 15 et je calcule            # None
+    Then je vois le résultat 250                     # None
+
+  Scenario Outline: Calcul de deux nombres -- @1.3   # features/testapp2.feature:14
+    Given que TestApp est ouverte                    # None
+    When je saisis 7 et 8 et je calcule              # None
+    Then je vois le résultat 15                      # None
+

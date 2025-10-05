@@ -1,0 +1,4 @@
+toolium>=3.5.0
+appium-python-client>=2.3,<5.0
+selenium>=4.10.0
+behave>=1.2.6
