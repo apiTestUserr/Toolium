@@ -51,4 +51,5 @@ class SwipePage(PageObject):
 
     def description_visible(self) -> bool:
         # La description est un texte long sous la carte
+        print("helloooooooo")
         return self.js_desc.is_visible()
